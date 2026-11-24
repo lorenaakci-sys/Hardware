@@ -1,9 +1,9 @@
 package hr.algebra.hardware.service;
-import hr.algebra.hardware.domain.Hardware;
+import hr.algebra.hardware.dto.HardwareDTO;
 import java.util.List;
 
 public interface HardwareService {
 
-    List<Hardware> getAllHardware();
+    List<HardwareDTO> getAllHardware();
 
 }

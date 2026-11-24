@@ -1,5 +1,5 @@
 package hr.algebra.hardware.controller;
-import hr.algebra.hardware.domain.Hardware;
+import hr.algebra.hardware.dto.HardwareDTO;
 import hr.algebra.hardware.service.HardwareService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -17,7 +17,7 @@ public class HardwareController {
     }
 
     @GetMapping
-    public List<Hardware> getAllHardware() {
+    public List<HardwareDTO> getAllHardware() {
         return hardwareService.getAllHardware();
     }
 }
