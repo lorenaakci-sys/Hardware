@@ -6,4 +6,10 @@ public interface HardwareService {
 
     List<HardwareDTO> getAllHardware();
 
+    HardwareDTO addHardware(HardwareDTO hardwareDto);
+
+    HardwareDTO updateHardware(String sifra, HardwareDTO hardwareDto);
+
+    void deleteHardware(String sifra);
+
 }

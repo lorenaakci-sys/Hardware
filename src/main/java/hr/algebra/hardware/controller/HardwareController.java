@@ -1,9 +1,9 @@
 package hr.algebra.hardware.controller;
 import hr.algebra.hardware.dto.HardwareDTO;
 import hr.algebra.hardware.service.HardwareService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
@@ -19,5 +19,22 @@ public class HardwareController {
     @GetMapping
     public List<HardwareDTO> getAllHardware() {
         return hardwareService.getAllHardware();
+    }
+
+    @PostMapping
+    public HardwareDTO addHardware(@Valid @RequestBody HardwareDTO hardwareDTO) {
+        return hardwareService.addHardware(hardwareDTO);
+    }
+
+    @PutMapping("/{sifra}")
+    public HardwareDTO updateHardware(
+            @PathVariable String sifra,
+            @Valid @RequestBody HardwareDTO hardwareDTO) {
+        return hardwareService.updateHardware(sifra, hardwareDTO);
+    }
+
+    @DeleteMapping("/{sifra}")
+    public void deleteHardware(@PathVariable String sifra) {
+        hardwareService.deleteHardware(sifra);
     }
 }

@@ -9,4 +9,10 @@ public interface HardwareRepository {
 
     Optional<Hardware> findBySifra(String sifra);
 
+    void save(Hardware hardware);
+
+    void update(String sifra, Hardware hardware);
+
+    void deleteBySifra(String sifra);
+
 }

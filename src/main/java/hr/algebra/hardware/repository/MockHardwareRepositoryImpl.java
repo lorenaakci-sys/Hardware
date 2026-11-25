@@ -33,4 +33,30 @@ public class MockHardwareRepositoryImpl implements HardwareRepository {
                 .filter(hardware -> hardware.getSifra().equals(sifra))
                 .findFirst();
     }
+
+    @Override
+    public void save(Hardware hardware) {
+        hardware.setSifra("HW" + (listOfHardware.size() + 1));
+        listOfHardware.add(hardware);
+    }
+
+    @Override
+    public void update(String sifra, Hardware hardware) {
+        Optional<Hardware> existingHardware = findBySifra(sifra);
+
+        if (existingHardware.isPresent()) {
+            Hardware existing = existingHardware.get();
+
+            existing.setNaziv(hardware.getNaziv());
+            existing.setCijena(hardware.getCijena());
+            existing.setTip(hardware.getTip());
+            existing.setKolicina(hardware.getKolicina());
+        }
+    }
+
+    @Override
+    public void deleteBySifra(String sifra) {
+        listOfHardware.removeIf(hardware ->
+                hardware.getSifra().equals(sifra));
+    }
 }
