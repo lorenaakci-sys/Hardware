@@ -11,8 +11,10 @@ public interface HardwareRepository {
 
     void save(Hardware hardware);
 
-    void update(String sifra, Hardware hardware);
+    Optional<Hardware> update(String sifra, Hardware hardware);
 
-    void deleteBySifra(String sifra);
+    boolean hardwareBySifraExists(String sifra);
+
+    boolean deleteBySifra(String sifra);
 
 }

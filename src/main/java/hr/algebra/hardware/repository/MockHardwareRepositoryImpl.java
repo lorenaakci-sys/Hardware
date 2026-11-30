@@ -14,10 +14,10 @@ public class MockHardwareRepositoryImpl implements HardwareRepository {
 
     public MockHardwareRepositoryImpl() {
 
-        listOfHardware.add(new Hardware("AMD Ryzen 5 5600", "CPU001", new BigDecimal("150.00"), HardwareType.CPU, 10));
-        listOfHardware.add(new Hardware("NVIDIA RTX 4060", "GPU001", new BigDecimal("320.00"), HardwareType.GPU, 5));
-        listOfHardware.add(new Hardware("Kingston Fury 16GB", "RAM001", new BigDecimal("65.00"), HardwareType.RAM, 20));
-        listOfHardware.add(new Hardware("Samsung SSD 1TB", "SSD001", new BigDecimal("90.00"), HardwareType.STORAGE, 8
+        listOfHardware.add(new Hardware(null, "AMD Ryzen 5 5600", "CPU001", new BigDecimal("150.00"), HardwareType.CPU, 10));
+        listOfHardware.add(new Hardware(null, "NVIDIA RTX 4060", "GPU001", new BigDecimal("320.00"), HardwareType.GPU, 5));
+        listOfHardware.add(new Hardware(null, "Kingston Fury 16GB", "RAM001", new BigDecimal("65.00"), HardwareType.RAM, 20));
+        listOfHardware.add(new Hardware(null, "Samsung SSD 1TB", "SSD001", new BigDecimal("90.00"), HardwareType.STORAGE, 8
         ));
     }
 
@@ -41,7 +41,7 @@ public class MockHardwareRepositoryImpl implements HardwareRepository {
     }
 
     @Override
-    public void update(String sifra, Hardware hardware) {
+    public Optional<Hardware> update(String sifra, Hardware hardware) {
         Optional<Hardware> existingHardware = findBySifra(sifra);
 
         if (existingHardware.isPresent()) {
@@ -51,12 +51,25 @@ public class MockHardwareRepositoryImpl implements HardwareRepository {
             existing.setCijena(hardware.getCijena());
             existing.setTip(hardware.getTip());
             existing.setKolicina(hardware.getKolicina());
+
+            return Optional.of(existing);
         }
+
+        return Optional.empty();
     }
 
     @Override
-    public void deleteBySifra(String sifra) {
-        listOfHardware.removeIf(hardware ->
-                hardware.getSifra().equals(sifra));
+    public boolean hardwareBySifraExists(String sifra) {
+        return findBySifra(sifra).isPresent();
+    }
+
+    @Override
+    public boolean deleteBySifra(String sifra) {
+        if (hardwareBySifraExists(sifra)) {
+            listOfHardware.removeIf(hardware ->
+                    hardware.getSifra().equals(sifra));
+            return true;
+        }
+        return false;
     }
 }

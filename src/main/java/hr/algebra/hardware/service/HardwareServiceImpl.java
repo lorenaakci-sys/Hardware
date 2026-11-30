@@ -15,22 +15,14 @@ public class HardwareServiceImpl implements HardwareService {
     @Override
     public List<HardwareDTO> getAllHardware() {
         return hardwareRepository.findAll().stream()
-                .map(this::convertHardwareToHardwareDto)
+                .map(this::convertHardwareToHardwareDTO)
                 .toList();
-    }
-
-    private HardwareDTO convertHardwareToHardwareDto(Hardware hardware) {
-        return new HardwareDTO(
-                hardware.getNaziv(),
-                hardware.getCijena(),
-                hardware.getTip(),
-                hardware.getKolicina()
-        );
     }
 
     @Override
     public HardwareDTO addHardware(HardwareDTO hardwareDTO) {
         Hardware hardware = new Hardware(
+                null,
                 hardwareDTO.getNaziv(),
                 null,
                 hardwareDTO.getCijena(),
