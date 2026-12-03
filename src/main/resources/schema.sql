@@ -1,9 +1,16 @@
+CREATE TABLE [Type]
+(
+    id BIGINT IDENTITY(1,1) PRIMARY KEY,
+    naziv VARCHAR(50) NOT NULL
+    );
+
 CREATE TABLE Hardware
 (
     id BIGINT IDENTITY(1,1) PRIMARY KEY,
     naziv VARCHAR(50) NOT NULL,
     sifra VARCHAR(50) NOT NULL UNIQUE,
     cijena DECIMAL(10, 2) NOT NULL,
-    tip VARCHAR(50) NOT NULL,
-    kolicina INT NOT NULL
+    type_id BIGINT NOT NULL,
+    kolicina INT NOT NULL,
+    FOREIGN KEY (type_id) REFERENCES [Type](id)
 );
